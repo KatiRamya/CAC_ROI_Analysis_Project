@@ -1,9 +1,0 @@
-Channel ID,Channel,Channel Group,Cost Model,Paid Media
-CH01,Google Search,Paid Digital,Pay per click,Yes
-CH02,Meta Ads,Paid Digital,Pay per impression,Yes
-CH03,YouTube Ads,Paid Digital,Pay per view,Yes
-CH04,Field Sales,Direct Sales,Salaries and commission,No
-CH05,CA Partner Referrals,Partner,Partner commission (one-time),No
-CH06,Customer Referrals,Referral,Referral credit (one-time),No
-CH07,Events & Trade Shows,Offline,"Stall, travel and staff",No
-CH08,Organic / SEO,Organic,Content team and tools,No

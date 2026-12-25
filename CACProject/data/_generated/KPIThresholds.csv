@@ -1,7 +1,0 @@
-KPI,Direction,Good Threshold,Warning Threshold,Basis
-LTV:CAC,Higher is better,3.0,1.0,Business judgement: 3x is the common SaaS benchmark; below 1x a customer is worth less than they cost
-CAC Payback (months),Lower is better,12.0,24.0,Business judgement: recover acquisition cost within a year (good) or two (acceptable)
-Monthly Churn %,Lower is better,0.025,0.045,Business judgement for small-business SaaS in India
-Trial-to-Paid %,Higher is better,0.25,0.15,Business judgement for a 14-day free trial
-Target Achievement %,Closer to or above 100% is better,1.0,0.9,Business judgement: 90-100% of target new customers is a warning
-Budget Utilisation %,Closer to 100% is better,0.05,0.1,"Business judgement: within +/-5% of budget is good, more than +/-10% is poor"
