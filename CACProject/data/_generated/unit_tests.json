@@ -1,0 +1,331 @@
+[
+ {
+  "id": "U01",
+  "check": "Customers",
+  "expected": 10000.0,
+  "dax": "[Customers]",
+  "tolerance": 0.0
+ },
+ {
+  "id": "U02",
+  "check": "Active Customers",
+  "expected": 5841.0,
+  "dax": "[Active Customers]",
+  "tolerance": 0.0
+ },
+ {
+  "id": "U03",
+  "check": "Churned Customers",
+  "expected": 4159.0,
+  "dax": "[Churned Customers]",
+  "tolerance": 0.0
+ },
+ {
+  "id": "U04",
+  "check": "Customer-Months",
+  "expected": 105057.0,
+  "dax": "[Customer-Months]",
+  "tolerance": 0.0
+ },
+ {
+  "id": "U05",
+  "check": "Revenue to Date",
+  "expected": 104431446.7,
+  "dax": "[Revenue to Date]",
+  "tolerance": 0.01
+ },
+ {
+  "id": "U06",
+  "check": "Gross Profit to Date",
+  "expected": 83562915.336,
+  "dax": "[Gross Profit to Date]",
+  "tolerance": 0.01
+ },
+ {
+  "id": "U07",
+  "check": "Discount Given",
+  "expected": 563394.3,
+  "dax": "[Discount Given]",
+  "tolerance": 0.01
+ },
+ {
+  "id": "U08",
+  "check": "Marketing Spend",
+  "expected": 51424500.0,
+  "dax": "[Marketing Spend]",
+  "tolerance": 0.5
+ },
+ {
+  "id": "U09",
+  "check": "Leads",
+  "expected": 133265.0,
+  "dax": "[Leads]",
+  "tolerance": 0.0
+ },
+ {
+  "id": "U10",
+  "check": "Trials",
+  "expected": 53016.0,
+  "dax": "[Trials]",
+  "tolerance": 0.0
+ },
+ {
+  "id": "U11",
+  "check": "CAC",
+  "expected": 5142.45,
+  "dax": "[CAC]",
+  "tolerance": 0.0001
+ },
+ {
+  "id": "U12",
+  "check": "ARPU",
+  "expected": 994.0455819221946,
+  "dax": "[ARPU]",
+  "tolerance": 0.0001
+ },
+ {
+  "id": "U13",
+  "check": "Monthly Churn %",
+  "expected": 0.039588033162949635,
+  "dax": "[Monthly Churn %]",
+  "tolerance": 1e-08
+ },
+ {
+  "id": "U14",
+  "check": "Gross Margin %",
+  "expected": 0.8001700443358887,
+  "dax": "[Gross Margin %]",
+  "tolerance": 1e-08
+ },
+ {
+  "id": "U15",
+  "check": "LTV",
+  "expected": 20092.069087761483,
+  "dax": "[LTV]",
+  "tolerance": 0.001
+ },
+ {
+  "id": "U16",
+  "check": "LTV:CAC",
+  "expected": 3.9071005236339653,
+  "dax": "[LTV:CAC]",
+  "tolerance": 1e-06
+ },
+ {
+  "id": "U17",
+  "check": "CAC Payback (months)",
+  "expected": 6.4651929325071436,
+  "dax": "[CAC Payback (months)]",
+  "tolerance": 1e-06
+ },
+ {
+  "id": "U18",
+  "check": "Realised ROI %",
+  "expected": 0.6249631077793658,
+  "dax": "[Realised ROI %]",
+  "tolerance": 1e-07
+ },
+ {
+  "id": "U19",
+  "check": "Trial-to-Paid %",
+  "expected": 0.1886223027010714,
+  "dax": "[Trial-to-Paid %]",
+  "tolerance": 1e-07
+ },
+ {
+  "id": "U20",
+  "check": "Lead-to-Trial %",
+  "expected": 0.3978238847409297,
+  "dax": "[Lead-to-Trial %]",
+  "tolerance": 1e-07
+ },
+ {
+  "id": "U21",
+  "check": "Avg Days to First Invoice",
+  "expected": 7.385,
+  "dax": "[Avg Days to First Invoice]",
+  "tolerance": 1e-06
+ },
+ {
+  "id": "U22",
+  "check": "6-Month Survival %",
+  "expected": 0.7500309214594929,
+  "dax": "[6-Month Survival %]",
+  "tolerance": 1e-07
+ },
+ {
+  "id": "U23",
+  "check": "Target New Customers",
+  "expected": 9471.0,
+  "dax": "[Target New Customers]",
+  "tolerance": 0.0
+ },
+ {
+  "id": "U24",
+  "check": "Budget",
+  "expected": 50895000.0,
+  "dax": "[Budget]",
+  "tolerance": 0.5
+ },
+ {
+  "id": "U25",
+  "check": "Target Achievement %",
+  "expected": 1.0558547143912997,
+  "dax": "[Target Achievement %]",
+  "tolerance": 1e-07
+ },
+ {
+  "id": "U26",
+  "check": "Budget Utilisation %",
+  "expected": 1.010403772472738,
+  "dax": "[Budget Utilisation %]",
+  "tolerance": 1e-07
+ },
+ {
+  "id": "U27",
+  "check": "Customers, Year 2025",
+  "expected": 4277.0,
+  "dax": "CALCULATE ( [Customers], 'Date'[Year] = 2025 )",
+  "tolerance": 0.0
+ },
+ {
+  "id": "U28",
+  "check": "Customers LY, Year 2025 (= 2024 customers)",
+  "expected": 3513.0,
+  "dax": "CALCULATE ( [Customers LY], 'Date'[Year] = 2025 )",
+  "tolerance": 0.0
+ },
+ {
+  "id": "U29",
+  "check": "Customers YoY %, Year 2025",
+  "expected": 0.21747793908340451,
+  "dax": "CALCULATE ( [Customers YoY %], 'Date'[Year] = 2025 )",
+  "tolerance": 1e-07
+ },
+ {
+  "id": "U30",
+  "check": "Spend LY, Year 2025 (= 2024 spend)",
+  "expected": 16375700.0,
+  "dax": "CALCULATE ( [Spend LY], 'Date'[Year] = 2025 )",
+  "tolerance": 0.5
+ },
+ {
+  "id": "U31",
+  "check": "CAC YoY %, Year 2025",
+  "expected": 0.18251174955796579,
+  "dax": "CALCULATE ( [CAC YoY %], 'Date'[Year] = 2025 )",
+  "tolerance": 1e-07
+ },
+ {
+  "id": "U32",
+  "check": "Customers YTD at 31-Dec-2025",
+  "expected": 4277.0,
+  "dax": "CALCULATE ( [Customers YTD], 'Date'[Date] = DATE ( 2025, 12, 31 ) )",
+  "tolerance": 0.0
+ },
+ {
+  "id": "U33",
+  "check": "Customers 3M Rolling, Dec 2025",
+  "expected": 815.0,
+  "dax": "CALCULATE ( [Customers 3M Rolling], 'Date'[Year] = 2025, 'Date'[Month No] = 12 )",
+  "tolerance": 0.0
+ },
+ {
+  "id": "U34",
+  "check": "Target Achievement %, Year 2025",
+  "expected": 1.0176064715679276,
+  "dax": "CALCULATE ( [Target Achievement %], 'Date'[Year] = 2025 )",
+  "tolerance": 1e-07
+ },
+ {
+  "id": "U35",
+  "check": "LTV:CAC, Events & Trade Shows",
+  "expected": 0.8331037002349826,
+  "dax": "CALCULATE ( [LTV:CAC], Channels[Channel] = \"Events & Trade Shows\" )",
+  "tolerance": 1e-06
+ },
+ {
+  "id": "U36",
+  "check": "Realised ROI %, Events & Trade Shows",
+  "expected": -0.5770396598807013,
+  "dax": "CALCULATE ( [Realised ROI %], Channels[Channel] = \"Events & Trade Shows\" )",
+  "tolerance": 1e-07
+ },
+ {
+  "id": "U37",
+  "check": "CAC, Meta Ads",
+  "expected": 3445.738137082601,
+  "dax": "CALCULATE ( [CAC], Channels[Channel] = \"Meta Ads\" )",
+  "tolerance": 0.0001
+ },
+ {
+  "id": "U38",
+  "check": "Monthly Churn %, Meta Ads",
+  "expected": 0.09405099150141644,
+  "dax": "CALCULATE ( [Monthly Churn %], Channels[Channel] = \"Meta Ads\" )",
+  "tolerance": 1e-08
+ },
+ {
+  "id": "U39",
+  "check": "LTV:CAC, CA Partner Referrals",
+  "expected": 18.986867492089356,
+  "dax": "CALCULATE ( [LTV:CAC], Channels[Channel] = \"CA Partner Referrals\" )",
+  "tolerance": 1e-06
+ },
+ {
+  "id": "U40",
+  "check": "Avg Days to First Invoice, onboarding period",
+  "expected": 5.192483660130719,
+  "dax": "CALCULATE ( [Avg Days to First Invoice], 'Date'[Onboarding Period] = \"WhatsApp onboarding (Jul 2024+)\" )",
+  "tolerance": 1e-06
+ },
+ {
+  "id": "U41",
+  "check": "Avg Days to First Invoice, before onboarding",
+  "expected": 10.843298969072166,
+  "dax": "CALCULATE ( [Avg Days to First Invoice], 'Date'[Onboarding Period] = \"Before onboarding programme\" )",
+  "tolerance": 1e-06
+ },
+ {
+  "id": "U42",
+  "check": "6-Month Survival %, coupon DIWALI70",
+  "expected": 0.325,
+  "dax": "CALCULATE ( [6-Month Survival %], Customers[Coupon Code] = \"DIWALI70\" )",
+  "tolerance": 1e-07
+ },
+ {
+  "id": "U43",
+  "check": "6-Month Survival %, activation 0-1 days",
+  "expected": 0.9254807692307693,
+  "dax": "CALCULATE ( [6-Month Survival %], Customers[Activation Band] = \"1. 0-1 days\" )",
+  "tolerance": 1e-07
+ },
+ {
+  "id": "U44",
+  "check": "Revenue to Date, Pro plan",
+  "expected": 31333277.5,
+  "dax": "CALCULATE ( [Revenue to Date], Plans[Plan] = \"Pro\" )",
+  "tolerance": 0.01
+ },
+ {
+  "id": "U45",
+  "check": "Customers, South region",
+  "expected": 2531.0,
+  "dax": "CALCULATE ( [Customers], Geography[Region] = \"South\" )",
+  "tolerance": 0.0
+ },
+ {
+  "id": "U46",
+  "check": "Channels with LTV below CAC (calc column)",
+  "expected": 1.0,
+  "dax": "COUNTROWS ( FILTER ( Channels, Channels[Channel Status] = \"Loses money (LTV < CAC)\" ) )",
+  "tolerance": 0.0
+ },
+ {
+  "id": "U47",
+  "check": "Customers in Pareto class A (calc column)",
+  "expected": 3701.0,
+  "dax": "COUNTROWS ( FILTER ( Customers, Customers[Pareto Class] = \"A - Top 80% of revenue\" ) )",
+  "tolerance": 0.0
+ }
+]

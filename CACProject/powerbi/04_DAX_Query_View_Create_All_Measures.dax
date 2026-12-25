@@ -1,0 +1,258 @@
+// =====================================================================================
+//  Create ALL 40 measures in one step with DAX query view (Power BI Desktop)
+//
+//  1. Create an empty table called _Measures (Home > Enter data > Name: _Measures > Load).
+//  2. Open DAX query view (left-hand icon bar), open a new query tab and paste this file.
+//  3. Click Run (or press F5). The query at the bottom returns a small table by year -
+//     this proves every measure in the DEFINE block works before anything is saved.
+//  4. Click 'Update model with changes' in the command bar above the editor. Power BI adds
+//     every DEFINE MEASURE to the model in one go (the /// lines become measure descriptions).
+//     Individual measures also show an 'Update model: Add new measure' CodeLens link.
+//  5. In Model view select measures (Ctrl+click) and set Format and Display folder from the
+//     list in 03_DAX_Measures.dax. The query tab can then be closed.
+// =====================================================================================
+DEFINE
+    /// Paying customers acquired.
+    MEASURE '_Measures'[Customers] =
+        COUNTROWS ( Customers )
+
+    /// Customers still paying on 31-Dec-2025.
+    MEASURE '_Measures'[Active Customers] =
+        CALCULATE ( [Customers], Customers[Status] = "Active" )
+
+    /// Customers who cancelled.
+    MEASURE '_Measures'[Churned Customers] =
+        SUM ( Customers[Is Churned] )
+
+    /// Billed months: the exposure used for churn and ARPU.
+    MEASURE '_Measures'[Customer-Months] =
+        SUM ( Customers[Months Active] )
+
+    /// Subscription revenue collected up to 31-Dec-2025.
+    MEASURE '_Measures'[Revenue to Date] =
+        SUM ( Customers[Revenue to Date (INR)] )
+
+    /// Revenue x plan gross margin.
+    MEASURE '_Measures'[Gross Profit to Date] =
+        SUM ( Customers[Gross Profit to Date (INR)] )
+
+    /// Coupon discounts.
+    MEASURE '_Measures'[Discount Given] =
+        SUM ( Customers[Discount (INR)] )
+
+    /// Spend of the channels and months in context.
+    MEASURE '_Measures'[Marketing Spend] =
+        CALCULATE (
+            SUM ( ChannelSpend[Spend (INR)] ),
+            TREATAS ( VALUES ( Channels[Channel ID] ), ChannelSpend[Channel ID] ),
+            TREATAS ( VALUES ( 'Date'[Date] ), ChannelSpend[Month Start] )
+        )
+
+    /// Leads of the channels and months in context.
+    MEASURE '_Measures'[Leads] =
+        CALCULATE (
+            SUM ( ChannelSpend[Leads] ),
+            TREATAS ( VALUES ( Channels[Channel ID] ), ChannelSpend[Channel ID] ),
+            TREATAS ( VALUES ( 'Date'[Date] ), ChannelSpend[Month Start] )
+        )
+
+    /// Free trials of the channels and months in context.
+    MEASURE '_Measures'[Trials] =
+        CALCULATE (
+            SUM ( ChannelSpend[Trials] ),
+            TREATAS ( VALUES ( Channels[Channel ID] ), ChannelSpend[Channel ID] ),
+            TREATAS ( VALUES ( 'Date'[Date] ), ChannelSpend[Month Start] )
+        )
+
+    /// Customer acquisition cost: spend per paying customer (by channel and time only).
+    MEASURE '_Measures'[CAC] =
+        DIVIDE ( [Marketing Spend], [Customers] )
+
+    /// Average revenue per customer per billed month.
+    MEASURE '_Measures'[ARPU] =
+        DIVIDE ( [Revenue to Date], [Customer-Months] )
+
+    /// Share of customers who cancel in an average month.
+    MEASURE '_Measures'[Monthly Churn %] =
+        DIVIDE ( [Churned Customers], [Customer-Months] )
+
+    /// Gross profit as a share of revenue.
+    MEASURE '_Measures'[Gross Margin %] =
+        DIVIDE ( [Gross Profit to Date], [Revenue to Date] )
+
+    /// Lifetime value: gross profit per month divided by monthly churn.
+    MEASURE '_Measures'[LTV] =
+        DIVIDE ( [ARPU] * [Gross Margin %], [Monthly Churn %] )
+
+    /// Lifetime value per rupee of acquisition cost.
+    MEASURE '_Measures'[LTV:CAC] =
+        DIVIDE ( [LTV], [CAC] )
+
+    /// Months of gross profit needed to recover CAC.
+    MEASURE '_Measures'[CAC Payback (months)] =
+        DIVIDE ( [CAC], [ARPU] * [Gross Margin %] )
+
+    /// Gross profit collected so far against spend.
+    MEASURE '_Measures'[Realised ROI %] =
+        DIVIDE ( [Gross Profit to Date] - [Marketing Spend], [Marketing Spend] )
+
+    /// Share of free trials that became paying customers.
+    MEASURE '_Measures'[Trial-to-Paid %] =
+        DIVIDE ( [Customers], [Trials] )
+
+    /// Share of leads who started a free trial.
+    MEASURE '_Measures'[Lead-to-Trial %] =
+        DIVIDE ( [Trials], [Leads] )
+
+    /// Average days from sign-up to the first invoice (activation).
+    MEASURE '_Measures'[Avg Days to First Invoice] =
+        AVERAGE ( Customers[Days to First Invoice] )
+
+    /// Share of eligible customers still paying after 6 months.
+    MEASURE '_Measures'[6-Month Survival %] =
+        DIVIDE (
+            CALCULATE ( [Customers], Customers[6M Survival] = "Survived" ),
+            CALCULATE ( [Customers], Customers[6M Survival] <> "Not yet eligible" )
+        )
+
+    /// Revenue to date per customer.
+    MEASURE '_Measures'[Revenue per Customer] =
+        DIVIDE ( [Revenue to Date], [Customers] )
+
+    /// Customers from 1 January to the latest date in context.
+    MEASURE '_Measures'[Customers YTD] =
+        TOTALYTD ( [Customers], 'Date'[Date] )
+
+    /// Customers in the same period last year.
+    MEASURE '_Measures'[Customers LY] =
+        CALCULATE ( [Customers], SAMEPERIODLASTYEAR ( 'Date'[Date] ) )
+
+    /// Growth in new customers versus last year.
+    MEASURE '_Measures'[Customers YoY %] =
+        VAR Prev = [Customers LY]
+        RETURN
+            IF ( NOT ISBLANK ( Prev ), DIVIDE ( [Customers] - Prev, Prev ) )
+
+    /// Spend in the same period last year.
+    MEASURE '_Measures'[Spend LY] =
+        CALCULATE ( [Marketing Spend], SAMEPERIODLASTYEAR ( 'Date'[Date] ) )
+
+    /// CAC in the same period last year.
+    MEASURE '_Measures'[CAC LY] =
+        CALCULATE ( [CAC], SAMEPERIODLASTYEAR ( 'Date'[Date] ) )
+
+    /// Change in CAC versus last year.
+    MEASURE '_Measures'[CAC YoY %] =
+        VAR Prev = [CAC LY]
+        RETURN
+            IF ( NOT ISBLANK ( Prev ), DIVIDE ( [CAC] - Prev, Prev ) )
+
+    /// Customers over the last three months (smooths monthly noise).
+    MEASURE '_Measures'[Customers 3M Rolling] =
+        VAR Last3Months =
+            DATESINPERIOD ( 'Date'[Date], MAX ( 'Date'[Date] ), -3, MONTH )
+        RETURN
+            CALCULATE ( [Customers], Last3Months )
+
+    /// Target for the channels and months in context.
+    MEASURE '_Measures'[Target New Customers] =
+        CALCULATE (
+            SUM ( Targets[Target New Customers] ),
+            TREATAS ( VALUES ( Channels[Channel ID] ), Targets[Channel ID] ),
+            TREATAS ( VALUES ( 'Date'[Date] ), Targets[Month Start] )
+        )
+
+    /// Approved spend for the channels and months in context.
+    MEASURE '_Measures'[Budget] =
+        CALCULATE (
+            SUM ( Targets[Budget (INR)] ),
+            TREATAS ( VALUES ( Channels[Channel ID] ), Targets[Channel ID] ),
+            TREATAS ( VALUES ( 'Date'[Date] ), Targets[Month Start] )
+        )
+
+    /// Customers as a share of target.
+    MEASURE '_Measures'[Target Achievement %] =
+        DIVIDE ( [Customers], [Target New Customers] )
+
+    /// Spend as a share of budget.
+    MEASURE '_Measures'[Budget Utilisation %] =
+        DIVIDE ( [Marketing Spend], [Budget] )
+
+    /// Rank of a channel by LTV:CAC among the channels shown.
+    MEASURE '_Measures'[Channel LTV:CAC Rank] =
+        IF (
+            ISINSCOPE ( Channels[Channel] ),
+            RANKX ( ALLSELECTED ( Channels[Channel] ), [LTV:CAC], , DESC, DENSE )
+        )
+
+    /// Rank of a city by customers acquired among the cities shown.
+    MEASURE '_Measures'[City Customers Rank] =
+        IF (
+            ISINSCOPE ( Geography[City] ),
+            RANKX ( ALLSELECTED ( Geography[City] ), [Customers], , DESC, DENSE )
+        )
+
+    /// Dynamic page title showing the selected years.
+    MEASURE '_Measures'[Report Title] =
+        VAR Yrs =
+            CONCATENATEX ( VALUES ( 'Date'[Year] ), 'Date'[Year], ", ", 'Date'[Year], ASC )
+        VAR Sel = IF ( ISFILTERED ( 'Date'[Year] ), Yrs, "2023 - 2025" )
+        RETURN
+            "Acquisition and ROI | " & Sel
+
+    /// Text for KPI cards, e.g. ▲ 23.0% vs last year.
+    MEASURE '_Measures'[Customers vs LY Label] =
+        VAR Yoy = [Customers YoY %]
+        RETURN
+            IF (
+                ISBLANK ( Yoy ),
+                "No prior-year data",
+                IF ( Yoy >= 0, "▲ ", "▼ " ) & FORMAT ( ABS ( Yoy ), "0.0%" ) & " vs last year"
+            )
+
+    /// Traffic-light colour from KPIThresholds (green from 3x, amber from 1x, red below).
+    MEASURE '_Measures'[LTV:CAC Colour] =
+        VAR R = [LTV:CAC]
+        VAR Good =
+            LOOKUPVALUE ( KPIThresholds[Good Threshold], KPIThresholds[KPI], "LTV:CAC" )
+        VAR Warn =
+            LOOKUPVALUE ( KPIThresholds[Warning Threshold], KPIThresholds[KPI], "LTV:CAC" )
+        RETURN
+            SWITCH (
+                TRUE (),
+                ISBLANK ( R ), BLANK (),
+                R >= Good, "#2E7D32",
+                R >= Warn, "#F9A825",
+                "#C62828"
+            )
+
+    /// Green up to 12 months, amber up to 24, red beyond (thresholds from KPIThresholds).
+    MEASURE '_Measures'[Payback Colour] =
+        VAR P = [CAC Payback (months)]
+        VAR Good =
+            LOOKUPVALUE ( KPIThresholds[Good Threshold], KPIThresholds[KPI], "CAC Payback (months)" )
+        VAR Warn =
+            LOOKUPVALUE ( KPIThresholds[Warning Threshold], KPIThresholds[KPI], "CAC Payback (months)" )
+        RETURN
+            SWITCH (
+                TRUE (),
+                ISBLANK ( P ), BLANK (),
+                P <= Good, "#2E7D32",
+                P <= Warn, "#F9A825",
+                "#C62828"
+            )
+
+EVALUATE
+    SUMMARIZECOLUMNS (
+        'Date'[Year],
+        "Customers", [Customers],
+        "Marketing Spend", [Marketing Spend],
+        "CAC", [CAC],
+        "ARPU", [ARPU],
+        "Monthly Churn %", [Monthly Churn %],
+        "LTV:CAC", [LTV:CAC],
+        "CAC Payback (months)", [CAC Payback (months)],
+        "Realised ROI %", [Realised ROI %],
+        "Customers YoY %", [Customers YoY %]
+    )
+ORDER BY 'Date'[Year]

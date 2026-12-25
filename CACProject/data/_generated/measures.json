@@ -1,0 +1,282 @@
+[
+ {
+  "name": "Customers",
+  "expr": "COUNTROWS ( Customers )",
+  "format": "#,##0",
+  "folder": "1. Base KPIs",
+  "desc": "Paying customers acquired."
+ },
+ {
+  "name": "Active Customers",
+  "expr": "CALCULATE ( [Customers], Customers[Status] = \"Active\" )",
+  "format": "#,##0",
+  "folder": "1. Base KPIs",
+  "desc": "Customers still paying on 31-Dec-2025."
+ },
+ {
+  "name": "Churned Customers",
+  "expr": "SUM ( Customers[Is Churned] )",
+  "format": "#,##0",
+  "folder": "1. Base KPIs",
+  "desc": "Customers who cancelled."
+ },
+ {
+  "name": "Customer-Months",
+  "expr": "SUM ( Customers[Months Active] )",
+  "format": "#,##0",
+  "folder": "1. Base KPIs",
+  "desc": "Billed months: the exposure used for churn and ARPU."
+ },
+ {
+  "name": "Revenue to Date",
+  "expr": "SUM ( Customers[Revenue to Date (INR)] )",
+  "format": "₹#,##0",
+  "folder": "1. Base KPIs",
+  "desc": "Subscription revenue collected up to 31-Dec-2025."
+ },
+ {
+  "name": "Gross Profit to Date",
+  "expr": "SUM ( Customers[Gross Profit to Date (INR)] )",
+  "format": "₹#,##0",
+  "folder": "1. Base KPIs",
+  "desc": "Revenue x plan gross margin."
+ },
+ {
+  "name": "Discount Given",
+  "expr": "SUM ( Customers[Discount (INR)] )",
+  "format": "₹#,##0",
+  "folder": "1. Base KPIs",
+  "desc": "Coupon discounts."
+ },
+ {
+  "name": "Marketing Spend",
+  "expr": "CALCULATE (\n    SUM ( ChannelSpend[Spend (INR)] ),\n    TREATAS ( VALUES ( Channels[Channel ID] ), ChannelSpend[Channel ID] ),\n    TREATAS ( VALUES ( 'Date'[Date] ), ChannelSpend[Month Start] )\n)",
+  "format": "₹#,##0",
+  "folder": "1. Base KPIs",
+  "desc": "Spend of the channels and months in context."
+ },
+ {
+  "name": "Leads",
+  "expr": "CALCULATE (\n    SUM ( ChannelSpend[Leads] ),\n    TREATAS ( VALUES ( Channels[Channel ID] ), ChannelSpend[Channel ID] ),\n    TREATAS ( VALUES ( 'Date'[Date] ), ChannelSpend[Month Start] )\n)",
+  "format": "#,##0",
+  "folder": "1. Base KPIs",
+  "desc": "Leads of the channels and months in context."
+ },
+ {
+  "name": "Trials",
+  "expr": "CALCULATE (\n    SUM ( ChannelSpend[Trials] ),\n    TREATAS ( VALUES ( Channels[Channel ID] ), ChannelSpend[Channel ID] ),\n    TREATAS ( VALUES ( 'Date'[Date] ), ChannelSpend[Month Start] )\n)",
+  "format": "#,##0",
+  "folder": "1. Base KPIs",
+  "desc": "Free trials of the channels and months in context."
+ },
+ {
+  "name": "CAC",
+  "expr": "DIVIDE ( [Marketing Spend], [Customers] )",
+  "format": "₹#,##0",
+  "folder": "2. Unit Economics and Ratios",
+  "desc": "Customer acquisition cost: spend per paying customer (by channel and time only)."
+ },
+ {
+  "name": "ARPU",
+  "expr": "DIVIDE ( [Revenue to Date], [Customer-Months] )",
+  "format": "₹#,##0",
+  "folder": "2. Unit Economics and Ratios",
+  "desc": "Average revenue per customer per billed month."
+ },
+ {
+  "name": "Monthly Churn %",
+  "expr": "DIVIDE ( [Churned Customers], [Customer-Months] )",
+  "format": "0.00%",
+  "folder": "2. Unit Economics and Ratios",
+  "desc": "Share of customers who cancel in an average month."
+ },
+ {
+  "name": "Gross Margin %",
+  "expr": "DIVIDE ( [Gross Profit to Date], [Revenue to Date] )",
+  "format": "0.0%",
+  "folder": "2. Unit Economics and Ratios",
+  "desc": "Gross profit as a share of revenue."
+ },
+ {
+  "name": "LTV",
+  "expr": "DIVIDE ( [ARPU] * [Gross Margin %], [Monthly Churn %] )",
+  "format": "₹#,##0",
+  "folder": "2. Unit Economics and Ratios",
+  "desc": "Lifetime value: gross profit per month divided by monthly churn."
+ },
+ {
+  "name": "LTV:CAC",
+  "expr": "DIVIDE ( [LTV], [CAC] )",
+  "format": "0.00",
+  "folder": "2. Unit Economics and Ratios",
+  "desc": "Lifetime value per rupee of acquisition cost."
+ },
+ {
+  "name": "CAC Payback (months)",
+  "expr": "DIVIDE ( [CAC], [ARPU] * [Gross Margin %] )",
+  "format": "#,##0.0",
+  "folder": "2. Unit Economics and Ratios",
+  "desc": "Months of gross profit needed to recover CAC."
+ },
+ {
+  "name": "Realised ROI %",
+  "expr": "DIVIDE ( [Gross Profit to Date] - [Marketing Spend], [Marketing Spend] )",
+  "format": "0.0%",
+  "folder": "2. Unit Economics and Ratios",
+  "desc": "Gross profit collected so far against spend."
+ },
+ {
+  "name": "Trial-to-Paid %",
+  "expr": "DIVIDE ( [Customers], [Trials] )",
+  "format": "0.0%",
+  "folder": "2. Unit Economics and Ratios",
+  "desc": "Share of free trials that became paying customers."
+ },
+ {
+  "name": "Lead-to-Trial %",
+  "expr": "DIVIDE ( [Trials], [Leads] )",
+  "format": "0.0%",
+  "folder": "2. Unit Economics and Ratios",
+  "desc": "Share of leads who started a free trial."
+ },
+ {
+  "name": "Avg Days to First Invoice",
+  "expr": "AVERAGE ( Customers[Days to First Invoice] )",
+  "format": "#,##0.0",
+  "folder": "2. Unit Economics and Ratios",
+  "desc": "Average days from sign-up to the first invoice (activation)."
+ },
+ {
+  "name": "6-Month Survival %",
+  "expr": "DIVIDE (\n    CALCULATE ( [Customers], Customers[6M Survival] = \"Survived\" ),\n    CALCULATE ( [Customers], Customers[6M Survival] <> \"Not yet eligible\" )\n)",
+  "format": "0.0%",
+  "folder": "2. Unit Economics and Ratios",
+  "desc": "Share of eligible customers still paying after 6 months."
+ },
+ {
+  "name": "Revenue per Customer",
+  "expr": "DIVIDE ( [Revenue to Date], [Customers] )",
+  "format": "₹#,##0",
+  "folder": "2. Unit Economics and Ratios",
+  "desc": "Revenue to date per customer."
+ },
+ {
+  "name": "Customers YTD",
+  "expr": "TOTALYTD ( [Customers], 'Date'[Date] )",
+  "format": "#,##0",
+  "folder": "3. Time Intelligence",
+  "desc": "Customers from 1 January to the latest date in context."
+ },
+ {
+  "name": "Customers LY",
+  "expr": "CALCULATE ( [Customers], SAMEPERIODLASTYEAR ( 'Date'[Date] ) )",
+  "format": "#,##0",
+  "folder": "3. Time Intelligence",
+  "desc": "Customers in the same period last year."
+ },
+ {
+  "name": "Customers YoY %",
+  "expr": "VAR Prev = [Customers LY]\nRETURN\n    IF ( NOT ISBLANK ( Prev ), DIVIDE ( [Customers] - Prev, Prev ) )",
+  "format": "0.0%",
+  "folder": "3. Time Intelligence",
+  "desc": "Growth in new customers versus last year."
+ },
+ {
+  "name": "Spend LY",
+  "expr": "CALCULATE ( [Marketing Spend], SAMEPERIODLASTYEAR ( 'Date'[Date] ) )",
+  "format": "₹#,##0",
+  "folder": "3. Time Intelligence",
+  "desc": "Spend in the same period last year."
+ },
+ {
+  "name": "CAC LY",
+  "expr": "CALCULATE ( [CAC], SAMEPERIODLASTYEAR ( 'Date'[Date] ) )",
+  "format": "₹#,##0",
+  "folder": "3. Time Intelligence",
+  "desc": "CAC in the same period last year."
+ },
+ {
+  "name": "CAC YoY %",
+  "expr": "VAR Prev = [CAC LY]\nRETURN\n    IF ( NOT ISBLANK ( Prev ), DIVIDE ( [CAC] - Prev, Prev ) )",
+  "format": "0.0%",
+  "folder": "3. Time Intelligence",
+  "desc": "Change in CAC versus last year."
+ },
+ {
+  "name": "Customers 3M Rolling",
+  "expr": "VAR Last3Months =\n    DATESINPERIOD ( 'Date'[Date], MAX ( 'Date'[Date] ), -3, MONTH )\nRETURN\n    CALCULATE ( [Customers], Last3Months )",
+  "format": "#,##0",
+  "folder": "3. Time Intelligence",
+  "desc": "Customers over the last three months (smooths monthly noise)."
+ },
+ {
+  "name": "Target New Customers",
+  "expr": "CALCULATE (\n    SUM ( Targets[Target New Customers] ),\n    TREATAS ( VALUES ( Channels[Channel ID] ), Targets[Channel ID] ),\n    TREATAS ( VALUES ( 'Date'[Date] ), Targets[Month Start] )\n)",
+  "format": "#,##0",
+  "folder": "4. Target vs Actual",
+  "desc": "Target for the channels and months in context."
+ },
+ {
+  "name": "Budget",
+  "expr": "CALCULATE (\n    SUM ( Targets[Budget (INR)] ),\n    TREATAS ( VALUES ( Channels[Channel ID] ), Targets[Channel ID] ),\n    TREATAS ( VALUES ( 'Date'[Date] ), Targets[Month Start] )\n)",
+  "format": "₹#,##0",
+  "folder": "4. Target vs Actual",
+  "desc": "Approved spend for the channels and months in context."
+ },
+ {
+  "name": "Target Achievement %",
+  "expr": "DIVIDE ( [Customers], [Target New Customers] )",
+  "format": "0.0%",
+  "folder": "4. Target vs Actual",
+  "desc": "Customers as a share of target."
+ },
+ {
+  "name": "Budget Utilisation %",
+  "expr": "DIVIDE ( [Marketing Spend], [Budget] )",
+  "format": "0.0%",
+  "folder": "4. Target vs Actual",
+  "desc": "Spend as a share of budget."
+ },
+ {
+  "name": "Channel LTV:CAC Rank",
+  "expr": "IF (\n    ISINSCOPE ( Channels[Channel] ),\n    RANKX ( ALLSELECTED ( Channels[Channel] ), [LTV:CAC], , DESC, DENSE )\n)",
+  "format": "#,##0",
+  "folder": "5. Ranking",
+  "desc": "Rank of a channel by LTV:CAC among the channels shown."
+ },
+ {
+  "name": "City Customers Rank",
+  "expr": "IF (\n    ISINSCOPE ( Geography[City] ),\n    RANKX ( ALLSELECTED ( Geography[City] ), [Customers], , DESC, DENSE )\n)",
+  "format": "#,##0",
+  "folder": "5. Ranking",
+  "desc": "Rank of a city by customers acquired among the cities shown."
+ },
+ {
+  "name": "Report Title",
+  "expr": "VAR Yrs =\n    CONCATENATEX ( VALUES ( 'Date'[Year] ), 'Date'[Year], \", \", 'Date'[Year], ASC )\nVAR Sel = IF ( ISFILTERED ( 'Date'[Year] ), Yrs, \"2023 - 2025\" )\nRETURN\n    \"Acquisition and ROI | \" & Sel",
+  "format": null,
+  "folder": "6. Display and Colour",
+  "desc": "Dynamic page title showing the selected years."
+ },
+ {
+  "name": "Customers vs LY Label",
+  "expr": "VAR Yoy = [Customers YoY %]\nRETURN\n    IF (\n        ISBLANK ( Yoy ),\n        \"No prior-year data\",\n        IF ( Yoy >= 0, \"▲ \", \"▼ \" ) & FORMAT ( ABS ( Yoy ), \"0.0%\" ) & \" vs last year\"\n    )",
+  "format": null,
+  "folder": "6. Display and Colour",
+  "desc": "Text for KPI cards, e.g. ▲ 23.0% vs last year."
+ },
+ {
+  "name": "LTV:CAC Colour",
+  "expr": "VAR R = [LTV:CAC]\nVAR Good =\n    LOOKUPVALUE ( KPIThresholds[Good Threshold], KPIThresholds[KPI], \"LTV:CAC\" )\nVAR Warn =\n    LOOKUPVALUE ( KPIThresholds[Warning Threshold], KPIThresholds[KPI], \"LTV:CAC\" )\nRETURN\n    SWITCH (\n        TRUE (),\n        ISBLANK ( R ), BLANK (),\n        R >= Good, \"#2E7D32\",\n        R >= Warn, \"#F9A825\",\n        \"#C62828\"\n    )",
+  "format": null,
+  "folder": "6. Display and Colour",
+  "desc": "Traffic-light colour from KPIThresholds (green from 3x, amber from 1x, red below)."
+ },
+ {
+  "name": "Payback Colour",
+  "expr": "VAR P = [CAC Payback (months)]\nVAR Good =\n    LOOKUPVALUE ( KPIThresholds[Good Threshold], KPIThresholds[KPI], \"CAC Payback (months)\" )\nVAR Warn =\n    LOOKUPVALUE ( KPIThresholds[Warning Threshold], KPIThresholds[KPI], \"CAC Payback (months)\" )\nRETURN\n    SWITCH (\n        TRUE (),\n        ISBLANK ( P ), BLANK (),\n        P <= Good, \"#2E7D32\",\n        P <= Warn, \"#F9A825\",\n        \"#C62828\"\n    )",
+  "format": null,
+  "folder": "6. Display and Colour",
+  "desc": "Green up to 12 months, amber up to 24, red beyond (thresholds from KPIThresholds)."
+ }
+]

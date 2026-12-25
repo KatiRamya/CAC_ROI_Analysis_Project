@@ -1,0 +1,21 @@
+Geo ID,City,State,Region,City Tier,Latitude,Longitude
+G01,Mumbai,Maharashtra,West,Tier 1,19.076,72.8777
+G02,Delhi,Delhi,North,Tier 1,28.7041,77.1025
+G03,Bengaluru,Karnataka,South,Tier 1,12.9716,77.5946
+G04,Hyderabad,Telangana,South,Tier 1,17.385,78.4867
+G05,Chennai,Tamil Nadu,South,Tier 1,13.0827,80.2707
+G06,Pune,Maharashtra,West,Tier 1,18.5204,73.8567
+G07,Kolkata,West Bengal,East,Tier 1,22.5726,88.3639
+G08,Ahmedabad,Gujarat,West,Tier 1,23.0225,72.5714
+G09,Surat,Gujarat,West,Tier 2,21.1702,72.8311
+G10,Jaipur,Rajasthan,North,Tier 2,26.9124,75.7873
+G11,Lucknow,Uttar Pradesh,North,Tier 2,26.8467,80.9462
+G12,Indore,Madhya Pradesh,West,Tier 2,22.7196,75.8577
+G13,Nagpur,Maharashtra,West,Tier 2,21.1458,79.0882
+G14,Coimbatore,Tamil Nadu,South,Tier 2,11.0168,76.9558
+G15,Kochi,Kerala,South,Tier 2,9.9312,76.2673
+G16,Bhubaneswar,Odisha,East,Tier 2,20.2961,85.8245
+G17,Ludhiana,Punjab,North,Tier 2,30.901,75.8573
+G18,Patna,Bihar,East,Tier 3,25.5941,85.1376
+G19,Guwahati,Assam,East,Tier 3,26.1445,91.7362
+G20,Rajkot,Gujarat,West,Tier 3,22.3039,70.8022
